@@ -77,6 +77,12 @@ def _load(path):
     return json.loads((ROOT / path).read_text())
 
 
+def _main_events_path():
+    run = ROOT / "v2/runs/main"
+    full = run / "events.jsonl"
+    return full if full.is_file() else run / "events_summary.jsonl"
+
+
 # ------------------------------------------------------------------ figure 1
 def key_numbers():
     status = _load("v2/runs/main/status.json")
@@ -84,8 +90,9 @@ def key_numbers():
     manifest = _load("v2/data/rich_v1/manifest.json")
     v1_rate = v1["main_tokens"] / v1["elapsed_seconds"]
     # Median logged rate over the run (status.json omits the rate right after a checkpoint).
-    rates = sorted(json.loads(l)["tokens_per_second"] for l in (ROOT / "v2/runs/main/events.jsonl").open()
-                   if '"event": "train"' in l and json.loads(l)["step"] > 1)
+    with _main_events_path().open() as events:
+        rates = sorted(row["tokens_per_second"] for row in map(json.loads, events)
+                       if row["event"] == "train" and row["step"] > 1)
     v2_rate = rates[len(rates) // 2]
     done = status["status"] == "completed"
     tiles = [
@@ -174,12 +181,13 @@ def pilot():
 # ------------------------------------------------------------------ figure 4
 def training_curve():
     train, val = {}, {}
-    for line in (ROOT / "v2/runs/main/events.jsonl").open():
-        r = json.loads(line)
-        if r["event"] == "train":
-            train[r["step"]] = r["loss"]  # later lines (after a resume) replace earlier ones
-        elif r["event"] == "validation":
-            val[r["step"]] = r["metrics"]["fixed_q_nll"]
+    path = _main_events_path()
+    with path.open() as events:
+        for row in map(json.loads, events):
+            if row["event"] == "train":
+                train[row["step"]] = row["loss"]  # A resumed step supersedes its earlier value.
+            elif row["event"] == "validation":
+                val[row["step"]] = row["metrics"]["fixed_q_nll"]
     steps = sorted(train)
     window = 50
     smooth = [sum(train[s] for s in steps[max(0, i - window + 1):i + 1]) / len(steps[max(0, i - window + 1):i + 1])
@@ -210,7 +218,7 @@ def training_curve():
         fig.text(x + 0.03, 0.86, label, fontsize=10, color=INK2)
     _save(fig, "fig4_training_curve", {"train_loss": {str(s): train[s] for s in steps},
                                        "validation_nll": {str(s): val[s] for s in vs}, "tokens_per_step": 65536,
-                                       "source": "v2/runs/main/events.jsonl"})
+                                       "source": str(path.relative_to(ROOT))})
 
 
 # ------------------------------------------------------------------ figure 5

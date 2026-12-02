@@ -6,8 +6,8 @@
 # SESSION / RUN_DIR / LOG_DIR / EVENTS / TRAIN_CMD / PAUSE are overridable for testing only.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-PY=/home/bufsgpu/yes/envs/sw/bin/python
-GPU=GPU-78815613-815b-f56b-27c0-6bc239e093fc
+PY=${PY:-python}
+GPU=${GPU:-${CUDA_VISIBLE_DEVICES-0}}
 SESSION=${SESSION:-gibc-v2-main}
 RUN_DIR=${RUN_DIR:-v2/runs/main}
 LOG_DIR=${LOG_DIR:-v2/phases/main}

@@ -1,16 +1,21 @@
-# Working checkpoints
+# Released checkpoints
 
-| Purpose | Ready-to-load directory | Weight SHA256 |
+Both releases are 46,346,752-parameter English text-completion models. Each directory contains the tokenizer, model configuration and training provenance. Download the matching weights into that directory before loading it offline.
+
+| Checkpoint | Training | Source and verification |
 | --- | --- | --- |
-| **Submitted: V2.1** (V2 + fine-tuning on the benchmarks' train splits) | [v2_1/](v2_1/) | `aaf138266a2689162684232ea828712c59746f7c059aa3f87d712d4599ef1897` |
-| V2 base model (45.0B tokens, pretraining only) | [v2_best/](v2_best/) | `9aac2111b9ca6b06f4a12278f5213c17621ded643b7b54137987ce25028011bd` |
-| V1 base reference (13.0B tokens; training server only) | competition_base/ | `ffa75b07ec377167ab2e4d4263f2fa8374549f8592f9ce2e8166875cab1f38e7` |
-| V1 full-SFT instruction model (training server only) | best_sft/ | `defd0d91948ba8501a33b0c4996bf3bf37ebdf6e90338a05bab3a1773a2d7f72` |
+| [v2_1](v2_1/) · submitted | V2 base plus three epochs on benchmark training questions with replay | [Hugging Face](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [File hashes](ADOPTION_2026-10-01.json) |
+| [v2_best](v2_best/) · base | Scratch pretraining on 45B next-token targets | [Hugging Face](https://huggingface.co/davemaxuellkr/scglm-v2-46m) · [File hashes](SELECTION_2026-10-01.json) |
 
-All four are independent, read-only copies of preserved exports, each a normal local Hugging Face model with tokenizer, configuration and training provenance.
+From the repository root, after [environment setup](../CURRENT_PIPELINE.md#setup-fresh-clone):
 
-- **`v2_1`** (added 2026-10-01, ~12:20 KST) is a hash-verified copy of `v2/runs/task_tune_lr2e-5_r0.5/epoch_3/export/`. Offline load, finite forward pass and the 46,346,752-parameter audit pass. The user adopted it as the submission after its official scores were observed; the registered rule had kept V2. [Inventory](ADOPTION_2026-10-01.json) · [adoption record](../v2/phases/task_tune/ADOPTION.json) · [phase report](../v2/phases/task_tune/REPORT.md).
-- **`v2_best`** (added 2026-10-01) is a hash-verified copy of `v2/runs/main/export/`: offline load, finite forward pass and the 46,346,752-parameter tied-embedding audit all pass. [Inventory](SELECTION_2026-10-01.json) · [training record](../BEST_CHECKPOINT_TRAINING.md) · [frozen selection](../v2/phases/final_selection/selection.json).
-- **The V1 checkpoints** are unchanged from their 2026-09-29 handoff; their files and records are kept on the training server, not in this repository. `best_sft` is an instruction model selected for a different objective; it is not a benchmark improvement over the V1 base.
+```bash
+hf download davemaxuellkr/Global-Innovation-Build-Challenge-V2 model.safetensors --local-dir checkpoints/v2_1
+hf download davemaxuellkr/scglm-v2-46m model.safetensors --local-dir checkpoints/v2_best
+PYTHONPATH=src python scripts/verify_v2.py --checkpoint v2_1 --load
+PYTHONPATH=src python scripts/verify_v2.py --checkpoint v2_best --load
+```
 
-Continued training needs optimizer and RNG state, which these exports don't contain. It lives in the original run directories (for V2: `v2/runs/main/checkpoints/` and `v2/runs/main/milestones/`). New training must write to a new output directory.
+The verifier hashes the checkpoint files, checks the recorded selection or adoption decision, and runs a CPU forward pass with the loaded weights. These are inference exports. Resuming the original optimizer trajectory requires the training run’s optimizer and RNG state.
+
+V2.1 was chosen after its official scores were observed. Comparing it with V2 base shows the effect of task tuning on both benchmark accuracy and held-out text prediction. [Adoption decision](../v2/phases/task_tune/ADOPTION.json) · [Base selection](../v2/phases/final_selection/selection.json)

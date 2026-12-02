@@ -1,4 +1,4 @@
-# Built With: draft
+# Software, hardware and dataset credits
 
 **Languages and frameworks:** Python 3.10 · PyTorch 2.10 (CUDA 12.8, `torch.compile`, BF16 autocast, fused AdamW) · Hugging Face Transformers 5.5.4 (`LlamaForCausalLM`, random initialization only) · Tokenizers 0.22.2 · Datasets 4.8.4 · Safetensors 0.8.0 · NumPy · PyArrow · zstandard · LMDB + xxhash (deduplication) · fastText (data-selection classifier only) · matplotlib (figures)
 

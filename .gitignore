@@ -5,6 +5,9 @@ __pycache__/
 *.egg-info/
 .venv/
 .env
+.env.*
+!.env.example
+.ruff_cache/
 
 # Weights and binary checkpoints (GitHub rejects files > 100 MB; publish weights separately)
 *.safetensors
@@ -34,7 +37,6 @@ v2/data/rich_v1/*
 !v2/data/rich_v1/targeted/
 v2/data/rich_v1/targeted/*
 !v2/data/rich_v1/targeted/classifier.json
-!v2/data/rich_v1/targeted/selected_examples.json
 !v2/data/rich_v1/tokenizer_study/
 v2/data/rich_v1/tokenizer_study/*
 !v2/data/rich_v1/tokenizer_study/decision.json
@@ -88,3 +90,9 @@ docs/references/*.pdf
 /v2/runs/pilot_1b_aborted_manifest_fix/
 /v2/phases/main/train_resume1.log
 /v2/submission/video/
+
+# Run logs and source snapshots duplicated byte-for-byte in v2/runs/main.
+/v2/**/*.log
+/v2/runs/pilot_1b/snapshot/
+/v2/runs/pilot_1b/snapshot_v2/
+/v2/runs/anneal_quality/snapshot/

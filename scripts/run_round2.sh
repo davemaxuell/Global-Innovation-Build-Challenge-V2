@@ -5,8 +5,8 @@
 # chain can be rerun after a failure. Run from the project root:  GPU=0 bash scripts/run_round2.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-/home/bufsgpu/yes/envs/sw/bin/python}
-GPU=${GPU:-0}
+PY=${PY:-python}
+GPU=${GPU:-${CUDA_VISIBLE_DEVICES-0}}
 PHASE=v2/phases/round2
 CFG=$PHASE/config.json
 export PYTHONPATH=src PYTORCH_ALLOC_CONF=expandable_segments:True

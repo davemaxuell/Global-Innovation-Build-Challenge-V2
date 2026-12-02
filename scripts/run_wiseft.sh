@@ -4,8 +4,8 @@
 # registration names. Run from the project root, e.g. in tmux:  GPU=0 bash scripts/run_wiseft.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-/home/bufsgpu/yes/envs/sw/bin/python}
-GPU=${GPU:-0}
+PY=${PY:-python}
+GPU=${GPU:-${CUDA_VISIBLE_DEVICES-0}}
 PHASE=v2/phases/wiseft
 CFG=$PHASE/config.json
 export PYTHONPATH=src

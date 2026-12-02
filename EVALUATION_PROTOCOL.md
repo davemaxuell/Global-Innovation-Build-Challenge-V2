@@ -1,6 +1,6 @@
 # Frozen Track 01 Evaluation Protocol
 
-> **Current (2026-10-01):** V2 is the selected model and the only active pipeline; see [README.md](README.md), [CURRENT_PIPELINE.md](CURRENT_PIPELINE.md) and [BEST_CHECKPOINT_TRAINING.md](BEST_CHECKPOINT_TRAINING.md). The rest of this document is a dated record; V1-era material is kept on the training server, not in this repository.
+> The protocol below was frozen before benchmark evaluation. The final entry, V2.1, was chosen after official scoring and exceeded the original Wikipedia guard. [Submission decision](v2/phases/task_tune/ADOPTION.json) · [Measured results](README.md#what-changed-after-fine-tuning)
 
 **Protocol:** `gibc-track01-eval-v1`  
 **Frozen:** September 23, 2026, before any project model benchmark scores were observed.  

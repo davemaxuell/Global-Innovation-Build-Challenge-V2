@@ -33,13 +33,12 @@
     "eval_results.json (derived from the official summary; source hash recorded)",
     "figures/*.png (card figures, copied from v2/submission/figures)"
   ],
-  "not_uploaded": "Prepared locally; publishing to the Hugging Face Hub is the user's decision.",
   "placeholders_filled": {
     "hf_namespace": "davemaxuellkr",
     "authors": "davemaxuell",
     "github": "https://github.com/davemaxuell/Global-Innovation-Build-Challenge-V2",
-    "decided_by_user": "2026-10-01 ~17:20 KST: V2.1 in davemaxuellkr/Global-Innovation-Build-Challenge-V2, V2 base in davemaxuellkr/scglm-v2-46m, weights under MIT",
     "hf_repo": "davemaxuellkr/scglm-v2-46m"
   },
-  "license": "MIT (weights); training data keeps its own terms (listed in README.md)"
+  "license": "MIT (weights); training data keeps its own terms (listed in README.md)",
+  "published_model": "https://huggingface.co/davemaxuellkr/scglm-v2-46m"
 }

@@ -9,7 +9,7 @@
 | Step | State | Result |
 | --- | --- | --- |
 | Benchmark train-split texts | done | 101,157 classifier positives and 25,006 held-out development items from 8 sets. **SocialIQA unavailable** (its loader needs a dataset script, which the library no longer supports); recorded as a coverage gap |
-| Targeted classifier | done | fastText; 46,407 class-balanced positives / 46,408 length-matched pool negatives; validation AUC **0.994**; top-20% (character-weighted) threshold **0.0562**. [Selected examples](../../data/rich_v1/targeted/selected_examples.json) are science, nature, how-to and everyday-fact pages |
+| Targeted classifier | done | fastText; 46,407 class-balanced positives / 46,408 length-matched pool negatives; validation AUC **0.994**; top-20% (character-weighted) threshold **0.0562**. Selected examples include science, nature, how-to and everyday-fact pages |
 | Tokenizer study | done | **V1 tokenizer kept** by the registered rule (below) |
 | Download new pinned files | done | 114 files, 22.7 GB: StackExchange (54 sites), Gutenberg (12 files), DCLM (43 shards). New FineWeb-Edu files were dropped because of measured bandwidth (~5 MB/s); the reused 8.0B Edu tokens exceed the goal |
 | Corpus build (filter, dedup, route, tokenize) | done | See the tables below |

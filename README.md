@@ -1,65 +1,74 @@
-# SCG-LM V2 and V2.1: a 46M-parameter language model trained from scratch
+# SCG-LM · a 46M-parameter language model
 
-SCG-LM is a 46,346,752-parameter Llama-style decoder trained from **random initialization** on one H100: 45.0B tokens of human-written English in 31.9 hours. The pretraining-only model is [checkpoints/v2_best](checkpoints/v2_best/). **The submitted model is SCG-LM V2.1, in [checkpoints/v2_1](checkpoints/v2_1/):** that same model, fine-tuned for 20 minutes on the training splits of the four benchmarks. See the disclosure below the table.
+**Bronze in Foundational LLM Development at the 2026 Global Innovation Build Challenge V2.** Dave Maxuell trained this English model from scratch under the track’s 50M-parameter cap. It completes text and ranks answers to multiple-choice questions. Its Devpost entry is **SLM_v2.1**.
 
-**Model weights on Hugging Face:** [SCG-LM V2.1](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) (submitted) · [SCG-LM V2](https://huggingface.co/davemaxuellkr/scglm-v2-46m) (pretraining only). Both are MIT-licensed, with model cards and evaluation records.
+<p align="center">
+  <a href="https://gibc-9eb4d.web.app/"><img src="v2/submission/readme/competition.png" width="380" alt="The official Global Innovation Build Challenge V2 website, with its globe and GIBC V2 logo."></a>
+  <a href="https://devpost.com/software/slm_v1"><img src="v2/submission/readme/winning-entry.png" width="380" alt="The Devpost entry lists Bronze (one per track) for Global Innovation Build Challenge V2 and credits Dave Maxuell."></a>
+</p>
 
-![SCG-LM pipeline: corpus, pretraining (V2), development-only selection, fine-tuning (V2.1), official evaluation](v2/submission/figures/fig0_pipeline.png)
+[Winning project on Devpost](https://devpost.com/software/slm_v1) · [Track 01 brief](https://gibc-9eb4d.web.app/topic-llm.html) · [Competition gallery](https://gibc-v2.devpost.com/project-gallery) · [Watch the submitted demo](https://www.youtube.com/watch?v=5DqfGsqwrLk)
 
-| Model | HellaSwag | ARC-Easy | PIQA | WinoGrande | Mean | WikiText-103 ppl ↓ |
+## What does a 46M-parameter model choose?
+
+We gave both checkpoints the same unfinished sentence and four possible endings. Each model scored the endings and picked the one it found most likely.
+
+![Given a woman putting a kettle on the stove, V2 chose “takes the stove apart with a hammer.” The submitted V2.1 chose “waits for the water to boil and pours it over a tea bag.”](v2/submission/readme/model-demo.png)
+
+The three hand-written examples also show where the model struggles. Both versions correctly picked carbon dioxide as the gas plants take in, and both chose a sunny window over an ice-filled cooler for storing ice cream. [All answers and scores](v2/submission/demo_choices.txt) · [Run the scoring demo](scripts/demo_choices.py)
+
+## What changed after fine-tuning?
+
+V2 learned from **45 billion next-token targets on one H100 in 31.9 hours**. We fine-tuned that base model for another 20.5 minutes on benchmark training questions. The submitted V2.1 raised mean accuracy across four tasks from **47.12% to 52.76%**. It also became worse at predicting held-out Wikipedia text, where perplexity rose from **23.85 to 25.46** (lower is better).
+
+![V1, V2 base and V2.1 compared on four benchmarks and WikiText-103. HellaSwag showed the largest accuracy gain from V2 to V2.1, from 28.85% to 39.15%.](v2/submission/figures/fig5_results.png)
+
+We chose V2.1 after seeing its official scores. It exceeded our pre-registered limit for degradation on Wikipedia. The V2 base is the reference for performance from pretraining alone. [Selection decision](v2/phases/task_tune/ADOPTION.json) · [Evaluation protocol](EVALUATION_PROTOCOL.md)
+
+<details>
+<summary>Exact benchmark scores, training splits and selection criteria</summary>
+
+| Model | HellaSwag | ARC-Easy | PIQA | WinoGrande | Mean accuracy | WikiText-103 perplexity ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| V1 baseline (13B tokens) | 28.48 | 46.59 | **62.08** | 50.67 | 46.96 | 25.52 |
-| V2 base (45B tokens, pretraining only) | 28.85 | 47.39 | 60.77 | 51.46 | 47.12 | **23.85** |
+| V1 baseline (13B tokens) | 28.48 | 46.59 | 62.08 | 50.67 | 46.96 | 25.52 |
+| V2 base (45B tokens) | 28.85 | 47.39 | 60.77 | 51.46 | 47.12 | **23.85** |
 | **V2.1 (submitted)** | **39.15** | **54.12** | **65.34** | **52.41** | **52.76** | 25.46 |
 
-Zero-shot raw accuracy (%) with lm-evaluation-harness v0.4.12; held-out WikiText-103 validation perplexity (context 1,024, stride 512). The protocol is pinned in [configs/evaluation.json](configs/evaluation.json), with details in [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md).
+Accuracy is zero-shot raw accuracy (%) from lm-evaluation-harness v0.4.12. WikiText-103 validation perplexity uses a context of 1,024 tokens and a stride of 512. V2.1 trained on the training splits of HellaSwag, ARC-Easy, ARC-Challenge, PIQA and WinoGrande. We excluded evaluation splits and removed detected overlaps. [Pinned evaluation configuration](configs/evaluation.json)
 
-![Official results: per-benchmark accuracy for V1, V2 and V2.1, and WikiText-103 perplexity](v2/submission/figures/fig5_results.png)
+Our guard allowed a 0.01 increase in Wikipedia bits per byte. V2.1 increased it by 0.028, with perplexity 6.8% higher than V2. A 50/50 weight blend passed the guard with 49.60% mean accuracy and 24.09 perplexity. We selected the base checkpoint using development data before seeing its official scores. Its mean accuracy gain over V1 falls within the per-task standard errors. [Task-tuning report](v2/phases/task_tune/REPORT.md)
 
-**Disclosure for the submitted model:**
-- **Training data:** it was fine-tuned on the *training* splits of HellaSwag, ARC-Easy/Challenge, PIQA and WinoGrande, written in the scoring format of the evaluation harness. Items overlapping official evaluation items were removed, and the official evaluation splits were never trained on.
-- **Comparability:** its scores are task-tuned. They are not comparable at face value with pretraining-only models, which is why V2 base is reported alongside.
-- **Selection:** our own pre-registered rule did not select it, because it worsened held-out Wikipedia bits/byte by 0.028 against a 0.01 guard. We adopted it after its official scores were observed.
-- **Perplexity:** WikiText-103 perplexity is 6.8% worse than V2 base.
-- **Alternative:** a 50/50 weight interpolation with V2 base passed that rule (mean 49.60, perplexity 24.09) and is preserved.
+![Development accuracy versus Wikipedia cost for fine-tuned candidates and blends with the base model.](v2/submission/figures/fig6_tradeoff.png)
 
-![Development accuracy against the Wikipedia cost for every fine-tuned candidate and the weight-interpolation path, with our guard](v2/submission/figures/fig6_tradeoff.png)
+</details>
 
-More accuracy cost more Wikipedia modelling at every setting we tried. The blue line blends V2 into V2.1; the green points are the fine-tuned candidates, scored on held-out training-split items.
+## Inside the training run
 
-Details: [v2/phases/task_tune/REPORT.md](v2/phases/task_tune/REPORT.md) and the [adoption record](v2/phases/task_tune/ADOPTION.json). V2 base was chosen on development data before any official V2 score was computed; against V1 its perplexity gain is clear, and its mean-accuracy gain is within per-task standard errors (0.45–1.4 points).
+The submission video shows how the corpus, training loop and evaluation fit together. Select the frame to watch it.
 
-- **[BEST_CHECKPOINT_TRAINING.md](BEST_CHECKPOINT_TRAINING.md):** how the model was built: architecture, tokenizer, corpus, schedule, compute, provenance and results.
-- **[CURRENT_PIPELINE.md](CURRENT_PIPELINE.md):** code map, verification and reproduction commands.
-- **[FAILED_APPROACHES.md](FAILED_APPROACHES.md):** what did not work (V1 post-training, V2 decay-mix A/B, the guard-failing task tuning) and why it is not repeated.
-- **[TRAINING_PHASES.md](TRAINING_PHASES.md):** dated journal of every training phase; per-phase records in [v2/phases/](v2/phases/).
+[![Watch the submitted SCG-LM demo on YouTube. The frame shows held-out loss falling from 3.17 to 2.97 during the final learning-rate decay.](v2/submission/readme/demo-video.jpg)](https://www.youtube.com/watch?v=5DqfGsqwrLk)
 
-## Quick start
+We trained a 12-layer transformer from random initialization. Sharing the input embedding with the output layer left room for the decoder blocks under the 50M cap. We kept that architecture from V1 and changed the data and trainer. Compiling the training step and processing 64 sequences per microbatch brought throughput from about 137,000 to 395,000 tokens per second. [Training record](BEST_CHECKPOINT_TRAINING.md)
 
-```bash
-PYTHONPATH=src python scripts/demo.py --prompt "The water cycle begins when"   # text completion, CPU
-PYTHONPATH=src python scripts/verify_v2.py --load                                # read-only integrity check
-python -m pytest                                                                 # CPU tests
-```
+![Architecture of the 12-layer decoder and a breakdown of its 46,346,752 parameters.](v2/submission/figures/fig8_architecture.png)
 
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-repo = "davemaxuellkr/Global-Innovation-Build-Challenge-V2"   # V2.1; V2 base: "davemaxuellkr/scglm-v2-46m"
-tok = AutoTokenizer.from_pretrained(repo)                       # or a local copy, e.g. "checkpoints/v2_1"
-model = AutoModelForCausalLM.from_pretrained(repo)
-```
+<details>
+<summary>See the corpus, pipeline and full training curve</summary>
 
-Both models continue text; neither is instruction-tuned or a chat model. The submitted model was additionally trained to score multiple-choice answers. To see how the benchmarks score a model, run `PYTHONPATH=src python scripts/demo_choices.py`:
+The corpus contained 22.45B unique tokens from DCLM, FineWeb-Edu, Wikipedia, StackExchange, Project Gutenberg and a targeted web-text slice. A classifier trained on benchmark training splits selected the targeted slice (15% of the mix). We deduplicated text, excluded 13-word overlaps with benchmark splits and WikiText-103, and blocked wikiHow and Instructables. [Data sources and licenses](v2/submission/BUILT_WITH.md)
 
-![Scoring demo: three invented questions, answers scored by log-likelihood for V2 and V2.1](v2/submission/figures/fig7_demo_scoring.png)
+![Unique tokens and share of training by corpus source.](v2/submission/figures/fig2_corpus.png)
 
-These three questions were written for the demo and are not from any evaluation set. They illustrate the scoring; they are not evidence of accuracy.
+We kept the V1 tokenizer and AdamW optimizer after registered checks. A warmup and stable learning rate preceded a linear decay over the final 10% of training. [Experiment plan](v2/PLAN.md) · [Phase-by-phase training journal](TRAINING_PHASES.md)
 
-In a fresh clone, first follow **Setup** in [CURRENT_PIPELINE.md](CURRENT_PIPELINE.md). The model weights, prepared data and the pinned evaluation harness are not stored in the repository.
+![Pretraining loss and held-out negative log-likelihood over the 45B-token run.](v2/submission/figures/fig4_training_curve.png)
 
-## Model architecture
+![Five stages from corpus preparation through base-model selection, task tuning and official evaluation.](v2/submission/figures/fig0_pipeline.png)
 
-![SCG-LM architecture: decoder block diagram and parameter breakdown](v2/submission/figures/fig8_architecture.png)
+</details>
+
+<details>
+<summary>Model specifications, parameter counts and compute</summary>
 
 | Specification | Value |
 | --- | --- |
@@ -98,39 +107,48 @@ In a fresh clone, first follow **Setup** in [CURRENT_PIPELINE.md](CURRENT_PIPELI
 | Inference | About 93 MFLOPs per generated token (2·N); KV cache 48 KiB per token in FP32 (2 × 12 layers × 512 × 4 bytes) |
 | Hardware, software | One NVIDIA H100 NVL; PyTorch 2.10 (CUDA 12.8), Transformers 5.5.4; BF16 autocast with FP32 master weights |
 
-## What changed from V1
+</details>
 
-1. **2.9× throughput** (137k → about 395k tokens/s) from `torch.compile` and a single 64-sequence microbatch. On identical data and seed, the loss matched the V1 trainer over the steps compared.
-2. **A richer corpus of 22.45B unique tokens:** DCLM, FineWeb-Edu, Wikipedia, StackExchange (54 everyday and science sites), Project Gutenberg, and a 15% benchmark-targeted slice chosen by a fastText classifier trained on benchmark **train** splits.
-   - **Contamination controls:** 13-word n-gram exclusion over benchmark train and eval splits and WikiText-103; whole-domain blocks on wikiHow and Instructables (the sources of HellaSwag and PIQA); exact, URL and MinHash deduplication.
-3. **Schedule:** warmup, constant learning rate, and a final 10% linear decay (WSD) over 45B tokens, 3.5× V1.
-4. **Kept on purpose:** the architecture, AdamW and the V1 tokenizer, each after a registered check ([v2/PLAN.md](v2/PLAN.md)).
+## Try the submitted model
 
-![V2 corpus: unique tokens and training share per source](v2/submission/figures/fig2_corpus.png)
+Install the [recorded environment](CURRENT_PIPELINE.md#setup-fresh-clone), then run this Python example to generate a continuation on CPU. The tokenizer and weights download from Hugging Face on first use. [Submitted V2.1 weights](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [V2 base weights](https://huggingface.co/davemaxuellkr/scglm-v2-46m)
 
-![V2 pretraining: training loss and held-out NLL over 45B tokens; the final decay cut held-out loss from 3.17 to 2.97 nats](v2/submission/figures/fig4_training_curve.png)
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
-## Repository map
+repo = "davemaxuellkr/Global-Innovation-Build-Challenge-V2"
+tokenizer = AutoTokenizer.from_pretrained(repo)
+model = AutoModelForCausalLM.from_pretrained(repo).eval()
+prompt = tokenizer("The water cycle begins when", return_tensors="pt")
+tokens = model.generate(**prompt, max_new_tokens=32, do_sample=False)
+print(tokenizer.decode(tokens[0], skip_special_tokens=True))
+```
+
+To run the comparison shown above from a fresh checkout, download both weight files into the checkpoint directories that already contain their configurations and tokenizers.
+
+```bash
+hf download davemaxuellkr/Global-Innovation-Build-Challenge-V2 model.safetensors --local-dir checkpoints/v2_1
+hf download davemaxuellkr/scglm-v2-46m model.safetensors --local-dir checkpoints/v2_best
+PYTHONPATH=src python scripts/demo_choices.py
+```
+
+[Checkpoint hashes](checkpoints/README.md) · [Verification and CPU tests](CURRENT_PIPELINE.md) · [Experiments that failed](FAILED_APPROACHES.md)
+
+<details>
+<summary>Repository map</summary>
 
 | Path | Contents |
 | --- | --- |
-| `src/scglm/` | Core library: model, token streams, trainer, evaluation, V1-lineage data preparation (byte-identical to the code that trained V2) |
-| `src/scglm_v2/` | V2 pipeline: corpus build, targeted classifier, WSD trainer, selection, V1 comparison, figures |
-| `scripts/` | Official evaluation runner, demo, verification, auto-resume supervisor |
-| `configs/` | Pinned evaluation protocol, model, V1-lineage data configs |
-| `tests/` | CPU tests for everything above |
-| `v2/` | V2 run configs, corpus, runs, phase records and submission drafts |
-| `checkpoints/` | `v2_1` (submitted) and `v2_best` (V2 base): configs, tokenizer, provenance and hash inventories (weights are distributed separately) |
-| `release/hf_v2_1/`, `release/hf_v2/` | Hugging Face releases of V2.1 (submitted) and V2 base: model card, configs, tokenizer, `eval_results.json` (weights not in git) |
-| `runs/`, `artifacts/phase_evaluation_v1/` | V1 baseline run records and V1's official evaluation summary (the reference for the V1 row) |
-| `vendor/` | Pinned lm-evaluation-harness checkout; fastText for data preparation |
+| [src/scglm](src/scglm/) · [src/scglm_v2](src/scglm_v2/) | Core model, token streams, corpus preparation, training and evaluation |
+| [scripts](scripts/) · [configs](configs/) · [tests](tests/) | Demos, verification, run configuration and CPU tests |
+| [v2](v2/) | Run configurations, corpus manifests, phase records and submission figures |
+| [checkpoints](checkpoints/) · [release](release/) | Checkpoint metadata, tokenizers, provenance and model cards |
+| [runs](runs/) · [artifacts](artifacts/) | V1 baseline records and official evaluation output |
 
-## Competition notes
+</details>
 
-Track 01 (TECH): trained from scratch with no pretrained weights, no fine-tuning of an existing model and no distillation. The only fine-tuning was of our own scratch-trained model, which the user confirmed is allowed. The parameter count, 46,346,752 with tied embeddings, is audited on every load. Hardware: one NVIDIA H100 NVL. V1 used 26.5 GPU-hours for 13B tokens; V2 used 31.9 GPU-hours for 45B tokens. Task tuning took 20.5 minutes for the submitted arm, and under 1.5 GPU-hours for the whole phase. Dataset licenses are listed in [v2/submission/BUILT_WITH.md](v2/submission/BUILT_WITH.md).
+## License and credits
 
-## License
+Project code and documentation use the [MIT License](LICENSE). Dataset-derived records keep their source terms. The evaluation harness keeps its upstream license. [Dataset licenses](v2/submission/BUILT_WITH.md) · [V2.1 model card](release/hf_v2_1/README.md) · [V2 base model card](release/hf_v2/README.md)
 
-Code and documentation are released under the [MIT License](LICENSE). Dataset-derived records in this repository keep their original terms, for example the web-text excerpts in `v2/data/rich_v1/targeted/selected_examples.json`; see [v2/submission/BUILT_WITH.md](v2/submission/BUILT_WITH.md) for each source's license. The pinned lm-evaluation-harness is not included and keeps its own license. The model weights are distributed separately under the license stated in their model cards ([V2.1](release/hf_v2_1/README.md), [V2](release/hf_v2/README.md)).
-
-AI assistance: Claude (Anthropic) assisted V2's research, implementation, tests and documentation; Codex/ChatGPT assisted V1. All code is in this repository.
+Claude (Anthropic) assisted V2 research, implementation, tests and documentation. Codex/ChatGPT assisted V1 and this README. Competition and award screenshots are excerpts from the organizers’ site and Devpost. The video thumbnail comes from the submitted demo.

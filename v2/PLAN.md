@@ -1,4 +1,6 @@
-# V2 plan (approved by the user 2026-09-29, KST)
+# V2 pretraining plan · September 29, 2026
+
+This is the original plan for the base model. The later [task-tuning report](phases/task_tune/REPORT.md) and [submission decision](phases/task_tune/ADOPTION.json) record how its V2.1 descendant was evaluated and chosen.
 
 ## Objective
 

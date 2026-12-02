@@ -1,26 +1,16 @@
-# V2: rich-data scratch pretraining
+# V2 experiment records
 
-**Started:** 2026-09-29 (KST). **Status:** completed; V2 is the selected model ([../BEST_CHECKPOINT_TRAINING.md](../BEST_CHECKPOINT_TRAINING.md)). Since 2026-10-01 the V2 code lives in the main tree (`src/scglm_v2/`, `scripts/`, `tests/`); this directory holds V2's configs, data, runs, phase records and submission drafts. V1's checkpoints are preserved as baselines: checkpoints/competition_base (13B base) and checkpoints/best_sft.
+The V2 base was pretrained on 45B next-token targets. The submitted V2.1 checkpoint adds benchmark task tuning. This directory contains the evidence for both stages and the alternatives evaluated along the way.
 
-V2 trains a new 46M-parameter model from random initialization. It keeps the V1 architecture and the AdamW recipe, and changes three things:
-
-1. **Throughput.** The measured synthetic rate is 404k tokens/s (microbatch 64, `torch.compile`), versus 137k for V1 in practice. At a fixed wall-clock time this gives roughly 2.5× the tokens.
-2. **Richer, human-written data.** DCLM, FineWeb-Edu, a benchmark-targeted slice, Wikipedia, StackExchange and Project Gutenberg, with stronger contamination controls.
-3. **An English tokenizer trained on the actual mixture.** It is adopted only if it compresses text at least 2% better than the V1 tokenizer.
-
-This directory holds V2's configs, data, runs and records. V1 files under `data/`, `runs/`, `checkpoints/` and `artifacts/` were only read.
-
-| Path | Contents |
+| Directory | What to look for |
 | --- | --- |
-| [PLAN.md](PLAN.md) | Approved plan, evidence and decision rules |
-| [configs/](configs/) | Preparation and training configurations |
-| [../src/scglm_v2/](../src/scglm_v2/) | V2 code (moved from `v2/src/` on 2026-10-01; module names unchanged) |
-| [phases/](phases/) | Per-phase registration, report, status and dated events |
-| `data/` | V2 corpora (large; not for the repository) |
-| `runs/` | V2 training runs: `pilot_1b`, `main` (selected), `anneal_quality` |
-| [../scripts/supervise_main.sh](../scripts/supervise_main.sh) | Auto-resume supervisor for the main run (moved 2026-10-01) |
-| `run_after_main.sh` (retired; kept on the training server) | Post-pretraining chain that ran on 2026-10-01 (archived with the decay A/B code) |
-| [submission/](submission/) | Devpost and README drafts, Built With list, and figures (regenerate with `python -m scglm_v2.figures`) |
-| `reports/rehearsal/` | End-to-end rehearsal of selection and official reporting on V1's 1B model (not a V2 result) |
+| [configs](configs/) and [PLAN.md](PLAN.md) | Training configuration and the pretraining decision rules |
+| [data](data/) | Corpus manifest, classifier metrics, tokenizer comparison and task-tuning counts |
+| [phases](phases/) | Registrations, measurements and decisions for each experiment |
+| [runs/main](runs/main/) | Main run fingerprint, progress samples, milestones, and the launch source snapshot |
+| [reports](reports/) | Evaluation rehearsal and validation history |
+| [submission](submission/) | Presentation figures, numerical chart data, demo transcript and dataset credits |
 
-Current commands are in [../CURRENT_PIPELINE.md](../CURRENT_PIPELINE.md). Records written before 2026-10-01 show `PYTHONPATH=src:v2/src`, which reflects the old code location.
+The pilot and annealing runs shared the same core source and configuration snapshot as the [main run](runs/main/snapshot/). The pilot also shared its [V2 source snapshot](runs/main/snapshot_v2/). The annealing run’s [distinct V2 snapshot](runs/anneal_quality/snapshot_v2/) is preserved separately.
+
+[Training history](../TRAINING_PHASES.md) · [Reproduction guide](../CURRENT_PIPELINE.md) · [Released checkpoints](../checkpoints/README.md)

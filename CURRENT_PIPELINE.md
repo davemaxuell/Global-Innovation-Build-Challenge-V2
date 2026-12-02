@@ -1,21 +1,23 @@
-# V2 pipeline: code map and reproduction
+# Reproducing SCG-LM
 
-**Scope since 2026-10-01:** the active code builds, trains, selects and evaluates the V2 model, including its task-tuning stage, and nothing else. What it produced: [BEST_CHECKPOINT_TRAINING.md](BEST_CHECKPOINT_TRAINING.md). Retired V1 code and V1-era documents are kept on the training server, not in this repository.
-
-Run everything from the project root with the recorded environment `/home/bufsgpu/yes/envs/sw/bin/python` ([requirements.lock.txt](requirements.lock.txt)). `PYTHONPATH=src` is enough for training and evaluation; data preparation also needs `vendor/pydeps` (fastText). `pytest` sets both.
+The public release includes the model code, training configurations, corpus manifests, experiment records and the data behind the figures. For the shortest path to inference, use the [README example](README.md#try-the-submitted-model).
 
 ## Setup (fresh clone)
 
-The repository holds code, configurations, tests, documentation and small run and evaluation records. Model weights, prepared data (about 200 GB), full per-step logs and V1's `artifacts/` stay local, so some links in V1-era documents point to files that are not in the repository.
+From the repository root, create a Python 3.10 environment and install the versions used for the training run.
 
 ```bash
-pip install -r requirements.lock.txt                       # recorded environment (PyTorch 2.10, Transformers 5.5.4, ...)
-pip install --target vendor/pydeps fasttext-numpy2-wheel==0.9.2          # data preparation only
-git clone https://github.com/EleutherAI/lm-evaluation-harness vendor/lm-evaluation-harness
-git -C vendor/lm-evaluation-harness checkout 6d642546f4688648fced259eb3302efd36ece5af   # pinned by configs/evaluation.json
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock.txt
 ```
 
-The weights (`checkpoints/v2_best/model.safetensors`, SHA256 `9aac2111…28011bd`) are distributed separately; place them in `checkpoints/v2_best/`, then run `scripts/verify_v2.py`.
+The CPU demo uses the [published weights](checkpoints/README.md). Corpus preparation additionally needs fastText. The official evaluator checks the Git revision of the upstream harness.
+
+```bash
+python -m pip install --target vendor/pydeps fasttext-numpy2-wheel==0.9.2
+git clone --branch v0.4.12 --depth 1 https://github.com/EleutherAI/lm-evaluation-harness.git vendor/lm-evaluation-harness
+```
 
 ## Code map
 
@@ -36,24 +38,22 @@ The weights (`checkpoints/v2_best/model.safetensors`, SHA256 `9aac2111…28011bd
 | 7a. Task tuning on the benchmarks' train splits (harness format) | `src/scglm_v2/task_format.py`, `task_tune.py`, [scripts/run_task_tune.sh](scripts/run_task_tune.sh) | [v2/phases/task_tune/config.json](v2/phases/task_tune/config.json) |
 | 7b. Development-only selection of tuned candidates; WiSE-FT interpolation | `src/scglm_v2/task_select.py`, `wiseft.py`, [scripts/run_wiseft.sh](scripts/run_wiseft.sh) | [v2/phases/wiseft/config.json](v2/phases/wiseft/config.json) |
 
-**Frozen files:**
-- **The six `src/scglm` modules** are kept byte-identical to the hashes in `v2/runs/main/run.json`. The official protocol also pins `src/scglm/evaluate.py`.
+**Frozen files**
+
+- **The recorded `src/scglm` modules** are kept byte-identical to the hashes in `v2/runs/main/run.json`. The official protocol also pins `src/scglm/evaluate.py`.
 - **`scripts/run_final_evaluation.py` and `validation_history.py`** are the runner whose hash is in every evaluation record. Its `--selection-record` help text still names V1's `scripts/select_endpoint.py`; V2 produces that record with `scglm_v2.select_endpoint`.
 - **V1's CLI default:** `scglm.train` keeps `configs/train_baseline.json` as its default `--config`. V2 always calls `scglm_v2.train` with an explicit config.
 
-## Verify (read-only)
+## Verification
 
-```bash
-PYTHONPATH=src python scripts/verify_v2.py --load   # hashes, selection, outcome, offline reload
-python -m pytest                                     # CPU tests (77)
-```
+Run the CPU test suite with `python -m pytest`. After downloading the weights, run the [integrity checks](checkpoints/README.md) for the submitted and base checkpoints. Regenerate the nine submission figures from the committed experiment records with `PYTHONPATH=src python -m scglm_v2.figures`.
 
 ## Reproduce
 
 Existing outputs (`data/processed/*`, `v2/data/rich_v1`, `v2/runs/*`, `v2/phases/*`) are evidence and must not be overwritten. For a fresh reproduction, copy each config and point `output_dir` or `run_dir` at a new directory.
 
 ```bash
-export PYTHONPATH=src:vendor/pydeps HF_HUB_DISABLE_XET=1   # plain HTTP was faster than xet on this server
+export PYTHONPATH=src:vendor/pydeps
 # Stages 1-2: V1 data lineage (tokenizer, exclusion index, extension text reused by V2)
 python -m scglm.prepare_data --config configs/data.json
 python -m scglm.prepare_extension --config configs/data_extension.json

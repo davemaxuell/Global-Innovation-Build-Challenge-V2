@@ -5,8 +5,8 @@
 #   GPU=0 bash scripts/run_task_tune.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-/home/bufsgpu/yes/envs/sw/bin/python}
-GPU=${GPU:-0}
+PY=${PY:-python}
+GPU=${GPU:-${CUDA_VISIBLE_DEVICES-0}}
 PHASE=v2/phases/task_tune
 CFG=$PHASE/config.json
 export PYTHONPATH=src HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1

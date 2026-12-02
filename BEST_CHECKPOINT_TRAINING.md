@@ -23,7 +23,7 @@ The submission is **SCG-LM V2.1**, in **[checkpoints/v2_1](checkpoints/v2_1/)**,
 | V2 base (section 7) | 28.85 | 47.39 | 60.77 | 51.46 | 47.12 | **23.85** |
 | **V2.1 (submitted)** | **39.15** ± 0.49 | **54.12** ± 1.02 | **65.34** ± 1.11 | **52.41** ± 1.40 | **52.76** | 25.46 |
 
-**How it was chosen.** The registered development-only rule did *not* select it: its held-out Wikipedia bits/byte was 0.028 worse than V2's, against a 0.01 guard. The user adopted it after the official scores of V2 base, this model and a rule-selected 50/50 weight interpolation (mean 49.60, perplexity 24.09) had all been observed. [Adoption record](v2/phases/task_tune/ADOPTION.json) · [phase report](v2/phases/task_tune/REPORT.md) · [interpolation report](v2/phases/wiseft/REPORT.md).
+**How it was chosen.** The registered development-only rule did *not* select it: its held-out Wikipedia bits/byte was 0.028 worse than V2's, against a 0.01 guard. Dave Maxuell adopted it after the official scores of V2 base, this model and a rule-selected 50/50 weight interpolation (mean 49.60, perplexity 24.09) had all been observed. [Adoption record](v2/phases/task_tune/ADOPTION.json) · [phase report](v2/phases/task_tune/REPORT.md) · [interpolation report](v2/phases/wiseft/REPORT.md).
 
 ![Official results for V1, V2 and V2.1: accuracy on four benchmarks and WikiText-103 perplexity](v2/submission/figures/fig5_results.png)
 
