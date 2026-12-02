@@ -23,7 +23,7 @@ V2 learned from **45 billion next-token targets on one H100 in 31.9 hours**. We 
 
 ![V1, V2 base and V2.1 compared on four benchmarks and WikiText-103. HellaSwag showed the largest accuracy gain from V2 to V2.1, from 28.85% to 39.15%.](v2/submission/figures/fig5_results.png)
 
-We chose V2.1 after seeing its official scores. It exceeded our pre-registered limit for degradation on Wikipedia. The V2 base is the reference for performance from pretraining alone. [Selection decision](v2/phases/task_tune/ADOPTION.json) · [Evaluation protocol](EVALUATION_PROTOCOL.md)
+We chose V2.1 after seeing its official scores. It exceeded our pre-registered limit for degradation on Wikipedia. The V2 base is the reference for performance from pretraining alone. [Selection decision](v2/phases/task_tune/ADOPTION.json) · [Evaluation configuration](configs/evaluation.json)
 
 <details>
 <summary>Exact benchmark scores, training splits and selection criteria</summary>
@@ -36,7 +36,7 @@ We chose V2.1 after seeing its official scores. It exceeded our pre-registered l
 
 Accuracy is zero-shot raw accuracy (%) from lm-evaluation-harness v0.4.12. WikiText-103 validation perplexity uses a context of 1,024 tokens and a stride of 512. V2.1 trained on the training splits of HellaSwag, ARC-Easy, ARC-Challenge, PIQA and WinoGrande. We excluded evaluation splits and removed detected overlaps. [Pinned evaluation configuration](configs/evaluation.json)
 
-Our guard allowed a 0.01 increase in Wikipedia bits per byte. V2.1 increased it by 0.028, with perplexity 6.8% higher than V2. A 50/50 weight blend passed the guard with 49.60% mean accuracy and 24.09 perplexity. We selected the base checkpoint using development data before seeing its official scores. Its mean accuracy gain over V1 falls within the per-task standard errors. [Task-tuning report](v2/phases/task_tune/REPORT.md)
+Our guard allowed a 0.01 increase in Wikipedia bits per byte. V2.1 increased it by 0.028, with perplexity 6.8% higher than V2. A 50/50 weight blend passed the guard with 49.60% mean accuracy and 24.09 perplexity. We selected the base checkpoint using development data before seeing its official scores. Its mean accuracy gain over V1 falls within the per-task standard errors. [V2.1 scores](v2/phases/task_tune/v2_1_evaluation.json) · [50/50 blend scores](v2/phases/wiseft/blend_evaluation.json)
 
 ![Development accuracy versus Wikipedia cost for fine-tuned candidates and blends with the base model.](v2/submission/figures/fig6_tradeoff.png)
 
@@ -48,7 +48,7 @@ The submission video shows how the corpus, training loop and evaluation fit toge
 
 [![Watch the submitted SCG-LM demo on YouTube. The frame shows held-out loss falling from 3.17 to 2.97 during the final learning-rate decay.](v2/submission/readme/demo-video.jpg)](https://www.youtube.com/watch?v=5DqfGsqwrLk)
 
-We trained a 12-layer transformer from random initialization. Sharing the input embedding with the output layer left room for the decoder blocks under the 50M cap. We kept that architecture from V1 and changed the data and trainer. Compiling the training step and processing 64 sequences per microbatch brought throughput from about 137,000 to 395,000 tokens per second. [Training record](BEST_CHECKPOINT_TRAINING.md)
+We trained a 12-layer transformer from random initialization. Sharing the input embedding with the output layer left room for the decoder blocks under the 50M cap. We kept that architecture from V1 and changed the data and trainer. Compiling the training step and processing 64 sequences per microbatch brought throughput from about 137,000 to 395,000 tokens per second. [Training throughput figures](v2/submission/figures/fig1_key_numbers.data.json)
 
 ![Architecture of the 12-layer decoder and a breakdown of its 46,346,752 parameters.](v2/submission/figures/fig8_architecture.png)
 
@@ -59,7 +59,7 @@ The corpus contained 22.45B unique tokens from DCLM, FineWeb-Edu, Wikipedia, Sta
 
 ![Unique tokens and share of training by corpus source.](v2/submission/figures/fig2_corpus.png)
 
-We kept the V1 tokenizer and AdamW optimizer after registered checks. A warmup and stable learning rate preceded a linear decay over the final 10% of training. [Experiment plan](v2/PLAN.md) · [Phase-by-phase training journal](TRAINING_PHASES.md)
+We kept the V1 tokenizer and AdamW optimizer after registered checks. A warmup and stable learning rate preceded a linear decay over the final 10% of training. [Training configuration](v2/configs/main.json)
 
 ![Pretraining loss and held-out negative log-likelihood over the 45B-token run.](v2/submission/figures/fig4_training_curve.png)
 
@@ -111,7 +111,15 @@ We kept the V1 tokenizer and AdamW optimizer after registered checks. A warmup a
 
 ## Try the submitted model
 
-Install the [recorded environment](CURRENT_PIPELINE.md#setup-fresh-clone), then run this Python example to generate a continuation on CPU. The tokenizer and weights download from Hugging Face on first use. [Submitted V2.1 weights](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [V2 base weights](https://huggingface.co/davemaxuellkr/scglm-v2-46m)
+From the repository root, install the pinned packages in a Python 3.10 environment.
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock.txt
+```
+
+Run this example to generate a text continuation on CPU. The tokenizer and weights download from Hugging Face on first use. [Submitted V2.1 weights](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [V2 base weights](https://huggingface.co/davemaxuellkr/scglm-v2-46m)
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -132,7 +140,7 @@ hf download davemaxuellkr/scglm-v2-46m model.safetensors --local-dir checkpoints
 PYTHONPATH=src python scripts/demo_choices.py
 ```
 
-[Checkpoint hashes](checkpoints/README.md) · [Verification and CPU tests](CURRENT_PIPELINE.md) · [Experiments that failed](FAILED_APPROACHES.md)
+Run the CPU tests with `python -m pytest`. To verify the downloaded weights and run an offline forward pass, follow the [checkpoint verification instructions](checkpoints/README.md).
 
 <details>
 <summary>Repository map</summary>

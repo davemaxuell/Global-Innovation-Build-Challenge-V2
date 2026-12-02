@@ -7,7 +7,7 @@ Both releases are 46,346,752-parameter English text-completion models. Each dire
 | [v2_1](v2_1/) · submitted | V2 base plus three epochs on benchmark training questions with replay | [Hugging Face](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [File hashes](ADOPTION_2026-10-01.json) |
 | [v2_best](v2_best/) · base | Scratch pretraining on 45B next-token targets | [Hugging Face](https://huggingface.co/davemaxuellkr/scglm-v2-46m) · [File hashes](SELECTION_2026-10-01.json) |
 
-From the repository root, after [environment setup](../CURRENT_PIPELINE.md#setup-fresh-clone):
+From the repository root, after [installing the pinned packages](../README.md#try-the-submitted-model), run the following commands.
 
 ```bash
 hf download davemaxuellkr/Global-Innovation-Build-Challenge-V2 model.safetensors --local-dir checkpoints/v2_1

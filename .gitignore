@@ -42,3 +42,12 @@ __pycache__/
 /checkpoints/best_sft/
 /checkpoints/competition_base/
 /checkpoints/SELECTION_2026-09-29.json
+
+# Local training plans, experiment journals and phase write-ups
+/BEST_CHECKPOINT_TRAINING.md
+/CURRENT_PIPELINE.md
+/EVALUATION_PROTOCOL.md
+/FAILED_APPROACHES.md
+/TRAINING_PHASES.md
+/v2/PLAN.md
+/v2/phases/*/REPORT.md

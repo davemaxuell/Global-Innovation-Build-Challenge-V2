@@ -29,7 +29,7 @@
         "checkpoint": "checkpoints/v2_best",
         "weights_sha256": "9aac2111b9ca6b06f4a12278f5213c17621ded643b7b54137987ce25028011bd"
       },
-      "phase": "v2/phases/task_tune (REPORT.md, ADOPTION.json)",
+      "phase": "v2/phases/task_tune/ADOPTION.json",
       "selection_record": "v2/phases/task_tune/selection.json (rule outcome: keep V2)",
       "official_results": "v2/phases/task_tune/v2_1_evaluation.json",
       "display_name": "SCG-LM V2.1"
