@@ -1,13 +1,24 @@
 # SCG-LM · a 46M-parameter language model
 
-**Bronze in Foundational LLM Development at the 2026 Global Innovation Build Challenge V2.** Dave Maxuell trained this English model from scratch under the track’s 50M-parameter cap. It completes text and ranks answers to multiple-choice questions. Its Devpost entry is **SLM_v2.1**.
+**Bronze in Foundational LLM Development at the 2026 Global Innovation Build Challenge V2.** Dave Maxuell trained this English model from scratch under the track’s 50M-parameter cap. It completes text and ranks answers to multiple-choice questions.
+
+## Model releases
+
+| Checkpoint | Training | Hugging Face |
+| --- | --- | --- |
+| **SCG-LM V2.1** · submitted | V2 fine-tuned on benchmark training splits | [Model card][v21-card] · [Files and weights][v21-files] |
+| **SCG-LM V2** · base | Pretrained from scratch on 45B next-token targets | [Model card][v2-card] · [Files and weights][v2-files] |
+
+[Run V2.1 locally](#try-the-submitted-model) · [Verify checkpoint hashes](checkpoints/README.md)
+
+## Competition
+
+[Official GIBC V2 event](https://gibc-v2.devpost.com/) · [Foundational LLM track](https://gibc-9eb4d.web.app/topic-llm.html) · [SLM_v2.1 winning entry (Bronze)](https://devpost.com/software/slm_v1) · [Project gallery](https://gibc-v2.devpost.com/project-gallery) · [Video demo](https://www.youtube.com/watch?v=5DqfGsqwrLk)
 
 <p align="center">
   <a href="https://gibc-9eb4d.web.app/"><img src="v2/submission/readme/competition.png" width="380" alt="The official Global Innovation Build Challenge V2 website, with its globe and GIBC V2 logo."></a>
   <a href="https://devpost.com/software/slm_v1"><img src="v2/submission/readme/winning-entry.png" width="380" alt="The Devpost entry lists Bronze (one per track) for Global Innovation Build Challenge V2 and credits Dave Maxuell."></a>
 </p>
-
-[Winning project on Devpost](https://devpost.com/software/slm_v1) · [Track 01 brief](https://gibc-9eb4d.web.app/topic-llm.html) · [Competition gallery](https://gibc-v2.devpost.com/project-gallery) · [Watch the submitted demo](https://www.youtube.com/watch?v=5DqfGsqwrLk)
 
 ## What does a 46M-parameter model choose?
 
@@ -119,7 +130,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.lock.txt
 ```
 
-Run this example to generate a text continuation on CPU. The tokenizer and weights download from Hugging Face on first use. [Submitted V2.1 weights](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [V2 base weights](https://huggingface.co/davemaxuellkr/scglm-v2-46m)
+Run this example to generate a text continuation on CPU. The tokenizer and weights download from Hugging Face on first use.
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -156,6 +167,11 @@ Run the CPU tests with `python -m pytest`. To verify the downloaded weights and 
 
 ## License and credits
 
-Project code and documentation use the [MIT License](LICENSE). Dataset-derived records keep their source terms. The evaluation harness keeps its upstream license. [Dataset licenses](v2/submission/BUILT_WITH.md) · [V2.1 model card](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [V2 base model card](https://huggingface.co/davemaxuellkr/scglm-v2-46m)
+Project code and documentation use the [MIT License](LICENSE). Dataset-derived records keep their source terms. The evaluation harness keeps its upstream license. [Dataset licenses](v2/submission/BUILT_WITH.md) · [V2.1 model card][v21-card] · [V2 base model card][v2-card]
 
 Claude (Anthropic) assisted V2 research, implementation, tests and documentation. Codex/ChatGPT assisted V1 and this README. Competition and award screenshots are excerpts from the organizers’ site and Devpost. The video thumbnail comes from the submitted demo.
+
+[v21-card]: https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2
+[v21-files]: https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2/tree/main
+[v2-card]: https://huggingface.co/davemaxuellkr/scglm-v2-46m
+[v2-files]: https://huggingface.co/davemaxuellkr/scglm-v2-46m/tree/main
