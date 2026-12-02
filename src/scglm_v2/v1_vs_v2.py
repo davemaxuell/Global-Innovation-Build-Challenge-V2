@@ -15,7 +15,7 @@ from pathlib import Path
 from .common import ROOT, sha256_file, write_json
 
 TASKS = ("hellaswag", "arc_easy", "piqa", "winogrande")
-V1_SUMMARY = ROOT / "artifacts/phase_evaluation_v1/attempts/official_13b/01/output/summary.json"
+V1_SUMMARY = ROOT / "v2/phases/final_selection/v1_evaluation.json"
 
 
 def headline(summary: dict) -> dict:

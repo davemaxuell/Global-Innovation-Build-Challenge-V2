@@ -1,9 +1,9 @@
 # V2 main run: `v2_main_20260929`
 
-**Status:** running since 2026-09-29 20:13 KST (tmux `gibc-v2-main`). [Registration](registration.json) · [status](status.json) · [events](events.jsonl) · run directory `v2/runs/main/`
+**Status:** completed on 2026-10-01 at 04:11 KST. [Registration](registration.json) · [status](status.json) · [events](events.jsonl) · [training run](run.json)
 
 - **Objective:** V2 base model for the competition benchmarks. Scratch initialization, no parent.
-- **Data:** `v2/data/rich_v1/manifest.json` (SHA256 `6749a2f1…6a68`, 22.45B unique tokens). Shares: DCLM 35 / Edu 30 / targeted 15 / Wikipedia 10 / StackExchange 5 / books 5, as approved by the user.
+- **Data:** [corpus manifest](../preparation/manifest.json) (SHA256 `6749a2f1…6a68`, 22.45B unique tokens). Shares: DCLM 35 / Edu 30 / targeted 15 / Wikipedia 10 / StackExchange 5 / books 5, as approved by the user.
 - **Recipe:** `v2/configs/main.json`: 12×512 (46,346,752 parameters), AdamW, peak LR 6e-4, 500 warmup steps, then constant. A linear decay to 0 over about 10% of completed steps starts when `v2/runs/main/decay.json` is written. The ceiling is 45B tokens, at most 4 passes per source.
 - **Pending decision:** decay start (latest about Sep 30 13:30 KST for the internal target, about 28B tokens; about Oct 1 00:00 KST for the Devpost cutoff, 45B ceiling).
 - **Resume:** `CUDA_VISIBLE_DEVICES=GPU-78815613-815b-f56b-27c0-6bc239e093fc PYTHONPATH=src:v2/src python -m scglm_v2.train --config v2/configs/main.json --resume v2/runs/main/checkpoint_latest.json`

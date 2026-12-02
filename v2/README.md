@@ -1,16 +1,13 @@
-# V2 experiment records
+# SCG-LM experiments and submission
 
-The V2 base was pretrained on 45B next-token targets. The submitted V2.1 checkpoint adds benchmark task tuning. This directory contains the evidence for both stages and the alternatives evaluated along the way.
-
-| Directory | What to look for |
+| Directory | Contents |
 | --- | --- |
-| [configs](configs/) and [PLAN.md](PLAN.md) | Training configuration and the pretraining decision rules |
-| [data](data/) | Corpus manifest, classifier metrics, tokenizer comparison and task-tuning counts |
-| [phases](phases/) | Registrations, measurements and decisions for each experiment |
-| [runs/main](runs/main/) | Main run fingerprint, progress samples, milestones, and the launch source snapshot |
-| [reports](reports/) | Evaluation rehearsal and validation history |
-| [submission](submission/) | Presentation figures, numerical chart data, demo transcript and dataset credits |
+| [configs](configs/) | Corpus preparation, pilot and full pretraining configurations |
+| [phases](phases/) | Experiment reports, registrations, run records and official scores |
+| [submission](submission/) | Competition screenshots, demo transcript, figures and the data behind them |
 
-The pilot and annealing runs shared the same core source and configuration snapshot as the [main run](runs/main/snapshot/). The pilot also shared its [V2 source snapshot](runs/main/snapshot_v2/). The annealing run’s [distinct V2 snapshot](runs/anneal_quality/snapshot_v2/) is preserved separately.
+The [corpus manifest](phases/preparation/manifest.json) identifies the training data. The [main run record](phases/main/run.json) pins the code and environment. The [V2 base evaluation](phases/final_selection/v2_evaluation.json) and [submitted V2.1 evaluation](phases/task_tune/v2_1_evaluation.json) contain the scores shown in the README.
 
-[Training history](../TRAINING_PHASES.md) · [Reproduction guide](../CURRENT_PIPELINE.md) · [Released checkpoints](../checkpoints/README.md)
+Paths inside historical JSON records identify files on the original training server. The public copies of the records used for evaluation and plotting are grouped by phase here.
+
+[Pretraining plan](PLAN.md) · [Training history](../TRAINING_PHASES.md) · [Reproduction guide](../CURRENT_PIPELINE.md) · [Released checkpoints](../checkpoints/README.md)

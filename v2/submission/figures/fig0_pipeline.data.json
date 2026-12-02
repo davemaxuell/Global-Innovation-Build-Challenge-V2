@@ -42,12 +42,12 @@
     }
   ],
   "sources": [
-    "v2/data/rich_v1/manifest.json",
-    "v2/runs/main/status.json",
-    "v2/runs/task_tune_lr2e-5_r0.5/status.json",
-    "v2/data/task_tune_v1/report.json",
-    "artifacts/phase_evaluation_v1/attempts/official_13b/01/output/summary.json",
-    "v2/phases/final_selection/official/main/attempt_1/summary.json",
-    "v2/phases/task_tune/official/task_tune_lr2e-5_r0.5_epoch_3/attempt_3/summary.json"
+    "v2/phases/preparation/manifest.json",
+    "v2/phases/main/training_status.json",
+    "v2/phases/task_tune/training_status.json",
+    "v2/phases/task_tune/data_report.json",
+    "v2/phases/final_selection/v1_evaluation.json",
+    "v2/phases/final_selection/v2_evaluation.json",
+    "v2/phases/task_tune/v2_1_evaluation.json"
   ]
 }

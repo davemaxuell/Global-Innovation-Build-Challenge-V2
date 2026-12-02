@@ -15,7 +15,7 @@
     "winogrande": 0.5241,
     "four_task_mean": 0.5276,
     "wikitext103_perplexity": 25.462,
-    "summary": "v2/phases/task_tune/official/task_tune_lr2e-5_r0.5_epoch_3/attempt_3/summary.json"
+    "summary": "v2/phases/task_tune/v2_1_evaluation.json"
   },
   "relation_to_registered_rules": [
     "The registered development-only rule of v2_task_tune_20261001 kept V2: this candidate's Wikipedia selection bits/byte was +0.0284 against a +0.01 guard (selection.json). It was evaluated officially only as the registered 'highest proxy, guard failed' report.",

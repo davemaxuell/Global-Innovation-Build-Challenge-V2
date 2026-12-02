@@ -31,7 +31,7 @@
       },
       "phase": "v2/phases/task_tune (REPORT.md, ADOPTION.json)",
       "selection_record": "v2/phases/task_tune/selection.json (rule outcome: keep V2)",
-      "official_results": "v2/phases/task_tune/official/task_tune_lr2e-5_r0.5_epoch_3/attempt_3/summary.json",
+      "official_results": "v2/phases/task_tune/v2_1_evaluation.json",
       "display_name": "SCG-LM V2.1"
     }
   ]

@@ -142,13 +142,12 @@ PYTHONPATH=src python scripts/demo_choices.py
 | [src/scglm](src/scglm/) · [src/scglm_v2](src/scglm_v2/) | Core model, token streams, corpus preparation, training and evaluation |
 | [scripts](scripts/) · [configs](configs/) · [tests](tests/) | Demos, verification, run configuration and CPU tests |
 | [v2](v2/) | Run configurations, corpus manifests, phase records and submission figures |
-| [checkpoints](checkpoints/) · [release](release/) | Checkpoint metadata, tokenizers, provenance and model cards |
-| [runs](runs/) · [artifacts](artifacts/) | V1 baseline records and official evaluation output |
+| [checkpoints](checkpoints/) | Tokenizers, configurations, file hashes and download instructions for the two released models |
 
 </details>
 
 ## License and credits
 
-Project code and documentation use the [MIT License](LICENSE). Dataset-derived records keep their source terms. The evaluation harness keeps its upstream license. [Dataset licenses](v2/submission/BUILT_WITH.md) · [V2.1 model card](release/hf_v2_1/README.md) · [V2 base model card](release/hf_v2/README.md)
+Project code and documentation use the [MIT License](LICENSE). Dataset-derived records keep their source terms. The evaluation harness keeps its upstream license. [Dataset licenses](v2/submission/BUILT_WITH.md) · [V2.1 model card](https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2) · [V2 base model card](https://huggingface.co/davemaxuellkr/scglm-v2-46m)
 
 Claude (Anthropic) assisted V2 research, implementation, tests and documentation. Codex/ChatGPT assisted V1 and this README. Competition and award screenshots are excerpts from the organizers’ site and Devpost. The video thumbnail comes from the submitted demo.

@@ -36,7 +36,7 @@ def main():
     name = args.checkpoint
     checkpoint = ROOT / "checkpoints" / name
     inventory = read_json(Path("checkpoints") / INVENTORIES[name])["checkpoints"][0]
-    run = read_json("v2/runs/main/run.json")
+    run = read_json("v2/phases/main/run.json")
     recorded = run["runtime_fingerprint"]["source_sha256"]
     checks = {}
     checks["core modules match the training run"] = all(matches(ROOT / "src/scglm" / n, recorded[n]) for n in CORE)
@@ -56,11 +56,14 @@ def main():
         checks["weights match submitted checkpoint"] = weight_hash == adoption["model"]["weights_sha256"]
         checks["parent matches frozen base selection"] = inventory["parent"]["weights_sha256"] == base["selected_model_sha256"]
 
-    manifest_path = Path("v2/data/rich_v1/manifest.json")
+    manifest_path = Path("v2/phases/preparation/manifest.json")
     checks["corpus manifest matches training run"] = matches(ROOT / manifest_path, run["manifest_sha256"])
     tokenizer = read_json(manifest_path)["tokenizer"]
     checks["training tokenizer digest agrees across records"] = tokenizer["sha256"] == run["tokenizer_sha256"]
-    training_tokenizer = ROOT / manifest_path.parent / "tokenizer/tokenizer.json"
+    training_manifest = ROOT / "v2/data/rich_v1/manifest.json"
+    if training_manifest.exists():
+        checks["original corpus manifest matches run"] = matches(training_manifest, run["manifest_sha256"])
+    training_tokenizer = training_manifest.parent / "tokenizer/tokenizer.json"
     if training_tokenizer.exists():
         checks["original training tokenizer matches run"] = matches(training_tokenizer, run["tokenizer_sha256"])
     original = ROOT / inventory["preserved_source"] / "model.safetensors"
@@ -69,7 +72,7 @@ def main():
 
     outcome = read_json("v2/phases/final_selection/v1_vs_v2.json")
     checks["pre-registered base selection outcome is V2"] = outcome["outcome"] == "V2"
-    status = read_json("v2/runs/main/status.json")
+    status = read_json("v2/phases/main/training_status.json")
     checks["base run completed with 44,999,966,720 targets"] = (
         status["status"] == "completed" and status["cumulative_tokens"] == 44_999_966_720
     )

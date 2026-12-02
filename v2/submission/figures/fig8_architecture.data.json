@@ -40,5 +40,5 @@
     "RMSNorm": 12800
   },
   "total": 46346752,
-  "source": "v2/runs/main/export/config.json (V2.1 has the identical config)"
+  "source": "checkpoints/v2_best/config.json (V2.1 has the identical config)"
 }

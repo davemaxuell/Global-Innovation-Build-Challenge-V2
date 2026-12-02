@@ -1,6 +1,6 @@
 # V2 preparation phase: `v2_rich_prep_20260929`
 
-**Status:** completed 2026-09-29 17:43 KST. **Manifest:** `v2/data/rich_v1/manifest.json`, SHA256 `6749a2f1e2c3fe574febf0c1d08fb99d87d6e226c995aedd0d4ae71921496a68`. [Registration](registration.json) · [status](status.json) · [events](events.jsonl) · [plan](../../PLAN.md)
+**Status:** completed 2026-09-29 17:43 KST. **Manifest:** [corpus manifest](manifest.json), SHA256 `6749a2f1e2c3fe574febf0c1d08fb99d87d6e226c995aedd0d4ae71921496a68`. [Registration](registration.json) · [status](status.json) · [events](events.jsonl) · [plan](../../PLAN.md)
 
 **Objective:** build the rich V2 pretraining corpus, choose the tokenizer, and freeze the development proxy panel. CPU only; no model training. **Parent:** none (V2 starts from random initialization). **Output:** `v2/data/rich_v1/`.
 

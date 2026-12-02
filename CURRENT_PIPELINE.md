@@ -40,7 +40,7 @@ git clone --branch v0.4.12 --depth 1 https://github.com/EleutherAI/lm-evaluation
 
 **Frozen files**
 
-- **The recorded `src/scglm` modules** are kept byte-identical to the hashes in `v2/runs/main/run.json`. The official protocol also pins `src/scglm/evaluate.py`.
+- **The recorded `src/scglm` modules** are kept byte-identical to the hashes in the [training run record](v2/phases/main/run.json). The official protocol also pins `src/scglm/evaluate.py`.
 - **`scripts/run_final_evaluation.py` and `validation_history.py`** are the runner whose hash is in every evaluation record. Its `--selection-record` help text still names V1's `scripts/select_endpoint.py`; V2 produces that record with `scglm_v2.select_endpoint`.
 - **V1's CLI default:** `scglm.train` keeps `configs/train_baseline.json` as its default `--config`. V2 always calls `scglm_v2.train` with an explicit config.
 
@@ -50,7 +50,7 @@ Run the CPU test suite with `python -m pytest`. After downloading the weights, r
 
 ## Reproduce
 
-Existing outputs (`data/processed/*`, `v2/data/rich_v1`, `v2/runs/*`, `v2/phases/*`) are evidence and must not be overwritten. For a fresh reproduction, copy each config and point `output_dir` or `run_dir` at a new directory.
+Preparation writes corpora under `v2/data/` and training writes checkpoints under `v2/runs/`. Both are local working directories. The published run records and evaluation summaries live in [v2/phases](v2/phases/). For another run, use separate output directories for your data, checkpoints and selection results.
 
 ```bash
 export PYTHONPATH=src:vendor/pydeps

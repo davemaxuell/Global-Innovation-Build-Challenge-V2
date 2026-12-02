@@ -22,8 +22,8 @@
     }
   ],
   "sources": [
-    "v2/runs/main/status.json",
-    "runs/continuation_12b/status.json",
-    "v2/data/rich_v1/manifest.json"
+    "v2/phases/main/training_status.json",
+    "v2/phases/main/v1_throughput_reference.json",
+    "v2/phases/preparation/manifest.json"
   ]
 }

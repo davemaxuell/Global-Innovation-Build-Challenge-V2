@@ -75,7 +75,7 @@ Four-task mean and per-task accuracy are on the held-out 20% of the training spl
 
 ### Official evaluation (reported, not selected)
 
-As registered, the highest-proxy candidate was evaluated once with the pinned protocol: `v2/runs/task_tune_lr2e-5_r0.5/epoch_3/export`, weight SHA256 `aaf13826…99ef1897`. [Summary](official/task_tune_lr2e-5_r0.5_epoch_3/attempt_3/summary.json)
+As registered, the highest-proxy candidate was evaluated once with the pinned protocol: `v2/runs/task_tune_lr2e-5_r0.5/epoch_3/export`, weight SHA256 `aaf13826…99ef1897`. [Summary](v2_1_evaluation.json)
 
 | Model | HellaSwag | ARC-Easy | PIQA | WinoGrande | 4-task mean | WikiText-103 ppl ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -96,7 +96,7 @@ Raw accuracy (%) ± standard error. Normalized accuracy: HellaSwag 30.95 → 36.
 | Official attempt 1 | Failed before scoring: the launcher's Hugging Face offline mode blocked the runner from resolving the pinned PIQA revision. | The launcher now runs the official step online. |
 | Official attempt 2 | Failed before scoring: the frozen runner matches non-selected endpoints on `results[].run`, which the selector did not write. | Added `selection_runner.json`, identical to `selection.json` plus that field, verified by script. `task_select.py` now writes the field. |
 
-Both failed attempts are in `official/…/attempt_1`, `attempt_2` and in `v2/reports/validation_history`.
+The [archived validation history](https://github.com/davemaxuell/Global-Innovation-Build-Challenge-V2/tree/00c324fed97a8aef11d2d9a1d0492a0317e564a0/v2/reports/validation_history) records both failed attempts.
 
 ## Decision and next step
 

@@ -41,7 +41,7 @@ Accuracy is on the held-out 20% of the benchmark training splits, in harness for
 
 **Decision:** α = 0.5 ("candidate: proxy gain +0.0217 >= 0.01, wiki bpb change +0.0081"). It is the highest α within the Wikipedia guard; α = 0.6 exceeded it at +0.0111.
 
-### Official evaluation (pinned protocol, [summary](official/alpha_0.50/attempt_1/summary.json))
+### Official evaluation (pinned protocol, [summary](blend_evaluation.json))
 
 Export `v2/runs/wiseft/alpha_0.50/export`, weight SHA256 `7e4567ec…` (full hash in the summary).
 

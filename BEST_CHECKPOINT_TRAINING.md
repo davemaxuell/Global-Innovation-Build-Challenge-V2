@@ -107,7 +107,7 @@ A byte-level BPE with 16,384 entries, trained from scratch in V1 on 50M FineWeb 
 
 ![V2 pretraining: training loss and held-out NLL over 45B tokens](v2/submission/figures/fig4_training_curve.png)
 
-**Code provenance:** the core modules `src/scglm/{model,data,train,evaluate,prepare_data,prepare_extension}.py` are byte-identical to the hashes recorded in `v2/runs/main/run.json`. `src/scglm_v2/train.py` was used in two versions. Updates 0–8,000 ran the launch version, snapshotted in `v2/runs/main/snapshot_v2/`. Updates 8,000–686,645 ran the resumed version, which is the retained file. It differs from the launch snapshot by exactly two fixes (validation labels by bucket, and the resume guard reading `compile` from the V2 record block); this was verified by diff. That version's bytes were not separately snapshotted when it ran.
+**Code provenance:** the core modules `src/scglm/{model,data,train,evaluate,prepare_data,prepare_extension}.py` are byte-identical to the hashes recorded in `v2/phases/main/run.json`. `src/scglm_v2/train.py` was used in two versions. Updates 0–8,000 ran the launch version, preserved in the [launch snapshot](https://github.com/davemaxuell/Global-Innovation-Build-Challenge-V2/tree/00c324fed97a8aef11d2d9a1d0492a0317e564a0/v2/runs/main/snapshot_v2). Updates 8,000–686,645 ran the resumed version, which is the retained file. It differs from the launch snapshot by exactly two fixes (validation labels by bucket, and the resume guard reading `compile` from the V2 record block); this was verified by diff. That version's bytes were not separately snapshotted when it ran.
 
 ## 6. Evidence before and after the main run
 
@@ -125,7 +125,7 @@ The endpoint was chosen on development data only, frozen at 07:41 KST on 2026-10
 | V1 13B base | 28.48 | 46.59 | **62.08** | 50.67 | 46.96 | 25.52 |
 | **V2 (this checkpoint)** | **28.85** ± 0.45 | **47.39** ± 1.02 | 60.77 ± 1.14 | **51.46** ± 1.40 | **47.12** | **23.85** |
 
-Raw accuracy (%) ± standard error. V2 normalized accuracy: HellaSwag 30.95, ARC-Easy 42.09, PIQA 60.66. [Exact output](v2/phases/final_selection/official/main/attempt_1/summary.json).
+Raw accuracy (%) ± standard error. V2 normalized accuracy: HellaSwag 30.95, ARC-Easy 42.09, PIQA 60.66. [Exact output](v2/phases/final_selection/v2_evaluation.json).
 
 **Reading:**
 - WikiText-103 perplexity improves clearly, by about 6.5%.

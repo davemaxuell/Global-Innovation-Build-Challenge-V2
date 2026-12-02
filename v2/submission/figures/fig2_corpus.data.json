@@ -37,5 +37,5 @@
       "training_share": 0.05
     }
   ],
-  "source": "v2/data/rich_v1/manifest.json"
+  "source": "v2/phases/preparation/manifest.json"
 }

@@ -80,14 +80,14 @@ def _load(path):
 def _main_events_path():
     run = ROOT / "v2/runs/main"
     full = run / "events.jsonl"
-    return full if full.is_file() else run / "events_summary.jsonl"
+    return full if full.is_file() else ROOT / "v2/phases/main/events_summary.jsonl"
 
 
 # ------------------------------------------------------------------ figure 1
 def key_numbers():
-    status = _load("v2/runs/main/status.json")
-    v1 = _load("runs/continuation_12b/status.json")
-    manifest = _load("v2/data/rich_v1/manifest.json")
+    status = _load("v2/phases/main/training_status.json")
+    v1 = _load("v2/phases/main/v1_throughput_reference.json")
+    manifest = _load("v2/phases/preparation/manifest.json")
     v1_rate = v1["main_tokens"] / v1["elapsed_seconds"]
     # Median logged rate over the run (status.json omits the rate right after a checkpoint).
     with _main_events_path().open() as events:
@@ -109,8 +109,8 @@ def key_numbers():
         fig.text(x, 0.40, value, fontsize=24, color=INK, fontweight="bold")
         fig.text(x, 0.18, sub, fontsize=9.5, color=MUTED)
     _save(fig, "fig1_key_numbers", {"tiles": [dict(zip(("label", "value", "detail"), t)) for t in tiles],
-                                    "sources": ["v2/runs/main/status.json", "runs/continuation_12b/status.json",
-                                                "v2/data/rich_v1/manifest.json"]})
+                                    "sources": ["v2/phases/main/training_status.json", "v2/phases/main/v1_throughput_reference.json",
+                                                "v2/phases/preparation/manifest.json"]})
 
 
 # ------------------------------------------------------------------ figure 2
@@ -119,7 +119,7 @@ LABELS = {"dclm": "DCLM (web)", "edu": "FineWeb-Edu", "targeted": "Benchmark-tar
 
 
 def corpus():
-    manifest = _load("v2/data/rich_v1/manifest.json")
+    manifest = _load("v2/phases/preparation/manifest.json")
     shares = manifest["planned_training_shares"]
     rows = sorted(((b, s["train"]["tokens"]) for b, s in manifest["sources"].items()), key=lambda r: r[1])
     fig, ax = plt.subplots(figsize=(8.4, 3.8), dpi=DPI)
@@ -136,7 +136,7 @@ def corpus():
     fig.text(0.02, 0.93, f"V2 corpus: {manifest['total_train_tokens'] / 1e9:.2f}B unique tokens, deduplicated and benchmark-filtered",
              fontsize=12.5, color=INK, fontweight="bold")
     _save(fig, "fig2_corpus", {"rows": [{"bucket": b, "label": LABELS[b], "unique_tokens": t, "training_share": shares[b]}
-                                         for b, t in reversed(rows)], "source": "v2/data/rich_v1/manifest.json"})
+                                         for b, t in reversed(rows)], "source": "v2/phases/preparation/manifest.json"})
 
 
 # ------------------------------------------------------------------ figure 3
@@ -225,10 +225,10 @@ def training_curve():
 TASKS = ("hellaswag", "arc_easy", "piqa", "winogrande")
 TASK_NAMES = {"hellaswag": "HellaSwag", "arc_easy": "ARC-Easy", "piqa": "PIQA", "winogrande": "WinoGrande"}
 CHANCE = {"hellaswag": 25.0, "arc_easy": 25.0, "piqa": 50.0, "winogrande": 50.0}
-OFFICIAL = (("V1 (13B tokens)", V1, "artifacts/phase_evaluation_v1/attempts/official_13b/01/output/summary.json"),
-            ("V2 (45B tokens, pretraining only)", V2, "v2/phases/final_selection/official/main/attempt_1/summary.json"),
+OFFICIAL = (("V1 (13B tokens)", V1, "v2/phases/final_selection/v1_evaluation.json"),
+            ("V2 (45B tokens, pretraining only)", V2, "v2/phases/final_selection/v2_evaluation.json"),
             ("V2.1 (V2 + benchmark-train fine-tuning)", V21,
-             "v2/phases/task_tune/official/task_tune_lr2e-5_r0.5_epoch_3/attempt_3/summary.json"))
+             "v2/phases/task_tune/v2_1_evaluation.json"))
 
 
 def _legend(fig, items, y=0.855, x0=0.02, gap=0.30, xs=None):
@@ -339,10 +339,10 @@ def tradeoff():
 
 # ------------------------------------------------------------------ figure 0
 def pipeline():
-    manifest = _load("v2/data/rich_v1/manifest.json")
-    main_run = _load("v2/runs/main/status.json")
-    tune_run = _load("v2/runs/task_tune_lr2e-5_r0.5/status.json")
-    tune_data = _load("v2/data/task_tune_v1/report.json")
+    manifest = _load("v2/phases/preparation/manifest.json")
+    main_run = _load("v2/phases/main/training_status.json")
+    tune_run = _load("v2/phases/task_tune/training_status.json")
+    tune_data = _load("v2/phases/task_tune/data_report.json")
     official = {name: _load(path)["metrics"] for name, _, path in OFFICIAL}
     mean = lambda m: sum(m["benchmarks"][t]["acc"] for t in TASKS) / len(TASKS) * 100  # noqa: E731
     v2, v21 = official[OFFICIAL[1][0]], official[OFFICIAL[2][0]]
@@ -375,8 +375,8 @@ def pipeline():
                         arrowprops=dict(arrowstyle="-|>", color=MUTED, linewidth=1.5), zorder=1)
     ax.text(x0, 22.4, "SCG-LM pipeline: from random weights to V2.1", fontsize=12.5, fontweight="bold", color=INK, va="center")
     _save(fig, "fig0_pipeline", {"stages": [{"title": t, "details": l} for _, t, l in stages],
-                                 "sources": ["v2/data/rich_v1/manifest.json", "v2/runs/main/status.json",
-                                             "v2/runs/task_tune_lr2e-5_r0.5/status.json", "v2/data/task_tune_v1/report.json"]
+                                 "sources": ["v2/phases/preparation/manifest.json", "v2/phases/main/training_status.json",
+                                             "v2/phases/task_tune/training_status.json", "v2/phases/task_tune/data_report.json"]
                                             + [p for _, _, p in OFFICIAL]})
 
 
@@ -426,10 +426,10 @@ def parameter_breakdown(cfg: dict) -> dict:
 
 
 def architecture():
-    cfg = _load("v2/runs/main/export/config.json")
+    cfg = _load("checkpoints/v2_best/config.json")
     parts = parameter_breakdown(cfg)
     total = sum(parts.values())
-    assert total == _load("v2/runs/main/status.json")["parameter_count"], "breakdown must match the audited count"
+    assert total == _load("v2/phases/main/training_status.json")["parameter_count"], "breakdown must match the audited count"
     d, L, ff, V = cfg["hidden_size"], cfg["num_hidden_layers"], cfg["intermediate_size"], cfg["vocab_size"]
     H, hd, theta = cfg["num_attention_heads"], cfg["head_dim"], cfg["rope_parameters"]["rope_theta"]
     fig = plt.figure(figsize=(11.6, 6.6), dpi=DPI)
@@ -491,7 +491,7 @@ def architecture():
     fig.text(0.02, 0.94, f"SCG-LM architecture: Llama-style decoder, {total / 1e6:.1f}M parameters (same for V2 and V2.1)",
              fontsize=12.5, fontweight="bold", color=INK)
     _save(fig, "fig8_architecture", {"config": cfg, "parameters_by_component": parts, "total": total,
-                                     "source": "v2/runs/main/export/config.json (V2.1 has the identical config)"})
+                                     "source": "checkpoints/v2_best/config.json (V2.1 has the identical config)"})
 
 
 def main():
